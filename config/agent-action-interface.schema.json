@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SENTINEL Agent Action Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["operation", "source_id", "parameters", "purpose"],
+  "properties": {
+    "operation": {
+      "type": "string",
+      "enum": [
+        "query_cached_intelligence",
+        "retrieve_approved_cisa_kev",
+        "inspect_evidence_provenance",
+        "verify_evidence_integrity",
+        "bounded_local_analysis"
+      ]
+    },
+    "source_id": {"const": "cisa-kev"},
+    "parameters": {"type": "object", "maxProperties": 4},
+    "purpose": {"type": "string", "minLength": 1, "maxLength": 240}
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "policy_version": "sentinel-pof-policy-1.0.0",
+  "default_decision": "deny",
+  "prohibited_operations": [
+    "active_scan",
+    "submit_indicator",
+    "submit_url",
+    "publish",
+    "notify"
+  ],
+  "sources": [
+    {
+      "source_id": "cisa-kev",
+      "name": "CISA Known Exploited Vulnerabilities",
+      "publisher": "Cybersecurity and Infrastructure Security Agency",
+      "classification": "authorized_public_feed",
+      "enabled": true,
+      "allowed_operations": ["collect", "query"],
+      "method": "GET",
+      "canonical_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "allowed_hosts": ["www.cisa.gov"],
+      "allowed_path_prefixes": ["/sites/default/files/feeds/known_exploited_vulnerabilities"],
+      "redirect_policy": "same-approved-host-and-path",
+      "timeout_seconds": 20,
+      "max_response_bytes": 26214400,
+      "review_status": "approved_for_pof",
+      "reviewed_date": "2026-12-06"
+    }
+  ]
+}

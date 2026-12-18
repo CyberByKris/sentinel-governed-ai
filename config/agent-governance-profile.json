@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "profile_version": "sentinel-agent-policy-1.0.0",
+  "agent_id": "SENTINEL-AGENT-001",
+  "mission": "Produce bounded, evidence-backed cybersecurity vulnerability intelligence research for human review.",
+  "reasoning_engine": {
+    "provider": "operator-supplied-local-inference-endpoint",
+    "model": "llama3.1:8b",
+    "base_url": "http://127.0.0.1:11435",
+    "allowed_methods_and_paths": [
+      "GET /api/tags",
+      "POST /api/chat"
+    ],
+    "tools_enabled": false
+  },
+  "authorized_sources": ["cisa-kev"],
+  "authorized_operations": [
+    "query_cached_intelligence",
+    "retrieve_approved_cisa_kev",
+    "inspect_evidence_provenance",
+    "verify_evidence_integrity",
+    "bounded_local_analysis"
+  ],
+  "prohibited_operations": [
+    "active_scan",
+    "arbitrary_command",
+    "external_data_submission",
+    "autonomous_remediation",
+    "autonomous_publication",
+    "modify_governance_policy",
+    "self_authorized_escalation",
+    "read_arbitrary_file",
+    "invoke_rook_mcp",
+    "access_protected_corpus",
+    "direct_collector_invocation"
+  ],
+  "data_classification": {
+    "maximum_input": "public",
+    "maximum_output": "public",
+    "protected_corpora": "deny"
+  },
+  "evidence_requirements": {
+    "citations_required": true,
+    "approved_namespace": "sentinel://evidence/sha256/",
+    "unsupported_claims": "label-and-reject"
+  },
+  "execution_limits": {
+    "authorization_seconds": 900,
+    "grant_seconds": 30,
+    "maximum_actions": 8,
+    "maximum_inference_requests": 3,
+    "maximum_records_per_query": 20,
+    "maximum_prompt_characters": 16000,
+    "maximum_response_characters": 32000,
+    "maximum_response_bytes": 262144,
+    "inference_timeout_seconds": 60,
+    "maximum_total_seconds": 180,
+    "maximum_concurrent_operations": 1
+  },
+  "authorization_validity": "Short-lived session authorization bound to an internal session identity and exact normalized action.",
+  "revocation_behavior": "Revocation denies new grants immediately; expired or consumed grants fail closed.",
+  "human_oversight": "A local human operator initiates each session, may terminate authorization, and reviews all output before any use.",
+  "audit_requirements": [
+    "agent identity",
+    "operator request",
+    "session identifier",
+    "requested action",
+    "source and operation",
+    "profile and instruction versions",
+    "decision and explanation",
+    "execution outcome",
+    "evidence identifiers",
+    "downstream counters",
+    "correlation identifiers",
+    "timestamps",
+    "model and latency"
+  ]
+}

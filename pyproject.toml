@@ -1,0 +1,13 @@
+[project]
+name = "sentinel-public-review"
+version = "0.2.0"
+description = "Bounded, policy-enforced AI vulnerability research proof of concept"
+requires-python = ">=3.11"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["sentinel"]
